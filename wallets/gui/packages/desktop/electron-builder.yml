@@ -1,0 +1,132 @@
+# Modified by the NeuralBlock project (2026): derived from the treasury wallet named in NOTICE, Apache-2.0.
+# electron-builder configuration for NeuralBlock Wallet. Run through `npm run dist` (scripts/dist.mjs),
+# which stages the wallet core first and applies the signing plan (scripts/signing.mjs).
+#
+# Icons: branding/icon.png is the NB logo (the repository's assets/neu-black.png, 1024x1024,
+# transparent); branding/icon.icns is made from it for macOS, and electron-builder derives the .ico and the Linux
+# sizes from the PNG.
+#
+# Code signing is OFF by default (NB_GUI_SIGN=1 turns it on, see scripts/signing.mjs).
+
+appId: org.neuralblock.wallet
+productName: NeuralBlock Wallet
+copyright: "Copyright © 2026 neuralblockco"
+directories:
+  output: release
+  buildResources: branding
+files:
+  - out/**/*
+  - package.json
+  - "!**/*.map"
+extraResources:
+  # The wallet core, staged by scripts/dist.mjs from wallets/core-js (src/main/services/core.ts loads it).
+  - from: resources/core
+    to: .
+    filter: ["nb_wasm.wasm", "nb_wasm.wasm.sha256"]
+  # The embedded ledger node, staged by scripts/dist.mjs into resources/bin/<os>-<arch>/ from NB_NODE_BIN or
+  # node/target/release (cargo build --release -p nb-node); src/main/node/binary.ts runs <resources>/bin/nb-node.
+  - from: resources/bin/${os}-${arch}
+    to: bin
+    filter: ["nb-node", "nb-node.exe"]
+  # The window and dock icon (src/main/index.ts brandIcon).
+  - from: branding
+    to: icons
+    filter: ["icon.png"]
+# neu: payment links open in the app (src/main/index.ts passes them to the Send screen).
+protocols:
+  - name: NEU payment request
+    schemes: [neu]
+# NeuralBlock's own extensions open in the app (double click): src/main/index.ts hands the file to
+# the renderer, which imports it through the ordinary validated calls.
+fileAssociations:
+  - ext: neupay
+    icon: file-neupay
+    name: NeuralBlock pending payment
+    description: NeuralBlock pending payment
+    role: Editor
+    mimeType: application/x-neuralblock-payment
+  - ext: neutreasury
+    icon: file-neutreasury
+    name: NeuralBlock treasury
+    description: NeuralBlock multisig treasury descriptor
+    role: Viewer
+    mimeType: application/x-neuralblock-treasury
+  - ext: neuwallet
+    icon: file-neuwallet
+    name: NeuralBlock wallet
+    description: NeuralBlock key or signer vault
+    role: Viewer
+    mimeType: application/x-neuralblock-wallet
+asar: true
+npmRebuild: false
+nodeGypRebuild: false
+buildDependenciesFromSource: false
+electronLanguages:
+  - en
+forceCodeSigning: false
+artifactName: "neu-gui-wallet-${version}-${os}-${arch}.${ext}"
+publish: null
+
+mac:
+  category: public.app-category.finance
+  # branding/icon.icns: made from branding/icon.png (16 to 1024 px, sips + iconutil), the Dock and Finder icon.
+  icon: branding/icon.icns
+  darkModeSupport: true
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: resources/entitlements.mac.plist
+  entitlementsInherit: resources/entitlements.mac.plist
+  notarize: false
+dmg:
+  sign: false
+  window:
+    width: 660
+    height: 400
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+
+win:
+  icon: branding/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  signExecutable: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  createDesktopShortcut: always
+  runAfterFinish: false
+portable:
+  artifactName: "neu-gui-wallet-${version}-${os}-${arch}-portable.${ext}"
+
+linux:
+  icon: branding/icon.png
+  category: Finance
+  executableName: neu-gui-wallet
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+  maintainer: neuralblockco
+  synopsis: NeuralBlock (NEU) desktop wallet with an embedded ledger node
+  desktop:
+    entry:
+      Name: NeuralBlock Wallet
+      Comment: NeuralBlock desktop wallet
+      Keywords: "NeuralBlock;NEU;wallet;node;multisig;"
+      StartupWMClass: neu-gui-wallet
+deb:
+  depends: ["libgtk-3-0", "libnotify4", "libnss3", "libxss1", "libxtst6", "xdg-utils", "libatspi2.0-0", "libuuid1", "libsecret-1-0"]

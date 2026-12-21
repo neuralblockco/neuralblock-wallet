@@ -1,0 +1,46 @@
+/* NeuralBlock theme: one palette for the web wallet, the treasury app, the explorer and the website.
+ * Dark forest green with lime accents, matching the NB logo (assets/neu-black.png). Import this file and use the
+ * variables; don't hard-code colours in components. */
+:root {
+  /* Surfaces */
+  --nb-bg: #1d3208;            /* page background */
+  --nb-surface: #2c4414;       /* raised surfaces: pills, cards, inputs */
+  --nb-surface-strong: #4d7132;/* hover / selected surface */
+  --nb-border: #4a5b39;        /* card borders, dividers */
+  --nb-border-accent: #49682c; /* emphasised borders */
+
+  /* Accent (lime) */
+  --nb-accent: #afe67f;        /* big numbers, highlighted headline words, links */
+  --nb-accent-button: #a6e172; /* primary (pill) buttons */
+  --nb-accent-soft: #9cbe72;   /* secondary accents, icons */
+  --nb-accent-deep: #83b05b;   /* pressed state, small charts */
+  --nb-logo-lime: #8ee65a;     /* the logo's circle */
+
+  /* Text */
+  --nb-text: #ffffff;          /* headlines and primary text */
+  --nb-text-muted: #8e9983;    /* body text, labels */
+  --nb-on-accent: #091604;     /* text on lime buttons */
+  --nb-logo-dark: #0b1a04;     /* the logo's glyph */
+
+  /* States (kept in the same family; red only for real errors) */
+  --nb-success: #a6e172;
+  --nb-warning: #e6c86e;
+  --nb-danger: #e57a6e;
+
+  /* Shape */
+  --nb-radius-pill: 999px;     /* buttons, status pills */
+  --nb-radius-card: 28px;      /* stat cards, panels */
+  --nb-border-width: 1.5px;
+  --nb-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --nb-font-heavy: 800;        /* headlines and big numbers are extra bold */
+}
+
+/* Light surfaces (printouts, a light panel behind the dark green wordmark). */
+:root[data-theme="light"] {
+  --nb-bg: #f4f8ee;
+  --nb-surface: #ffffff;
+  --nb-border: #c9d6bb;
+  --nb-text: #0b1a04;
+  --nb-text-muted: #4a5b39;
+  --nb-accent: #4d7132;
+}

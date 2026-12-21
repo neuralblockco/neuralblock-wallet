@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "sourceMap": false,
+    "types": ["node", "vitest/globals"],
+    "lib": ["ES2022", "DOM"],
+    "baseUrl": ".",
+    "paths": {
+      "@neuralblock/gui-core/node": ["../core/src/node.ts"],
+      "@neuralblock/gui-core": ["../core/src/index.ts"],
+      "@neuralblock/gui-mock-chain": ["../mock-chain/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "vitest.config.ts"]
+}

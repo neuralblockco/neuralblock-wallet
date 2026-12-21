@@ -1,0 +1,119 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    # A version tag also packages the installers and publishes them as a draft release.
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    # The wallet core is wallets/core-js/nb_wasm.wasm, built by the node repository's CI from the commit in
+    # wallets/core-js/NODE_COMMIT; its SHA-256 is checked first.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Wallet core
+        run: |
+          cd wallets/core-js && sha256sum -c nb_wasm.wasm.sha256 && echo "built from neuralblock $(cat NODE_COMMIT)"
+          npm ci && npm run build && npm test
+      - name: Install
+        working-directory: wallets/gui
+        run: npm ci
+      - name: "Build (core first: the other packages typecheck against its declarations)"
+        working-directory: wallets/gui
+        run: npm run build
+      - name: Typecheck
+        working-directory: wallets/gui
+        run: npm run typecheck
+      - name: Tests
+        working-directory: wallets/gui
+        run: npm test
+
+  package:
+    # Installers, unsigned: macOS (Apple silicon and Intel), Windows (installer and portable), Linux (AppImage, deb).
+    # The embedded ledger node comes from this repository's release "node-<tag>", which holds the node repository's
+    # binaries for the same release (nb-node per platform).
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: checks
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, name: mac, args: "--mac dmg --arm64 --x64" }
+          - { os: windows-latest, name: win, args: "--win nsis portable --x64" }
+          - { os: ubuntu-latest, name: linux, args: "--linux AppImage deb --x64" }
+    runs-on: ${{ matrix.os }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Embedded node binaries
+        shell: bash
+        run: |
+          tag=${GITHUB_REF_NAME}
+          [[ $GITHUB_REF == refs/tags/* ]] || tag=$(gh release list --repo "$GITHUB_REPOSITORY" --json tagName --jq '[.[] | select(.tagName | startswith("node-"))][0].tagName' | sed 's/^node-//')
+          mkdir -p nodebin && gh release download "node-$tag" --repo "$GITHUB_REPOSITORY" --dir nodebin
+          (cd nodebin && sha256sum -c SHA256SUMS --ignore-missing 2>/dev/null || shasum -a 256 -c SHA256SUMS --ignore-missing)
+          d=wallets/gui/packages/desktop/resources/bin
+          case "${{ matrix.name }}" in
+            mac)   mkdir -p $d/mac-arm64 $d/mac-x64
+                   tar -xzf nodebin/neuralblock-*-macos-arm64.tar.gz -C $d/mac-arm64 ./nb-node
+                   tar -xzf nodebin/neuralblock-*-macos-x86_64.tar.gz -C $d/mac-x64 ./nb-node
+                   echo "NB_NODE_BIN=$PWD/$d/mac-arm64/nb-node" >> "$GITHUB_ENV" ;;
+            win)   mkdir -p $d/win-x64 && unzip -o -j nodebin/neuralblock-*-windows-x86_64.zip nb-node.exe -d $d/win-x64
+                   echo "NB_NODE_BIN=$PWD/$d/win-x64/nb-node.exe" >> "$GITHUB_ENV" ;;
+            linux) mkdir -p $d/linux-x64 && tar -xzf nodebin/neuralblock-*-linux-x86_64.tar.gz -C $d/linux-x64 ./nb-node
+                   echo "NB_NODE_BIN=$PWD/$d/linux-x64/nb-node" >> "$GITHUB_ENV" ;;
+          esac
+          find $d -type f | xargs ls -la
+      - name: Wallet core
+        shell: bash
+        run: cd wallets/core-js && npm ci && npm run build
+      - name: Package (unsigned)
+        shell: bash
+        working-directory: wallets/gui
+        run: |
+          npm ci
+          npm run dist -w packages/desktop -- ${{ matrix.args }} --publish never
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: gui-${{ matrix.name }}
+          path: |
+            wallets/gui/packages/desktop/release/*.dmg
+            wallets/gui/packages/desktop/release/*.exe
+            wallets/gui/packages/desktop/release/*.AppImage
+            wallets/gui/packages/desktop/release/*.deb
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd artifacts && sha256sum * > SHA256SUMS && cat SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" * --repo "$GITHUB_REPOSITORY" --draft --prerelease \
+            --title "NeuralBlock Wallet $GITHUB_REF_NAME" \
+            --notes "Unsigned installers (macOS: right-click -> Open the first time; Windows: More info -> Run anyway). Verify with SHA256SUMS and its signature SHA256SUMS.minisig2 (see the node repository's SECURITY.md)."

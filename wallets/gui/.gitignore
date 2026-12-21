@@ -1,0 +1,17 @@
+node_modules/
+dist/
+out/
+release/
+coverage/
+*.log
+.DS_Store
+.vite/
+.dev-app/
+*.tsbuildinfo
+# lockfiles are generated on the build machine and committed from there
+# the wallet core staged for packaging by packages/desktop/scripts/dist.mjs
+packages/desktop/resources/core/
+# files written by the CLI round-trip test when NB_MULTISIG_VECTOR_DIR points inside the tree
+vectors-out/
+# the embedded node staged for packaging by packages/desktop/scripts/dist.mjs
+packages/desktop/resources/bin/

@@ -1,0 +1,24 @@
+{
+  "name": "@neuralblock/core",
+  "version": "0.1.0",
+  "description": "NeuralBlock's wallet core for JavaScript: the node's own transaction code (nb-tx) built for WebAssembly, with typed wrappers.",
+  "author": "neuralblockco",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "nb_wasm.wasm"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./nb_wasm.wasm": "./nb_wasm.wasm"
+  },
+  "scripts": {
+    "wasm": "bash scripts/build-wasm.sh",
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  },
+  "engines": { "node": ">=22.12" }
+}

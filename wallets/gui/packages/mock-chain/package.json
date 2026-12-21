@@ -1,0 +1,41 @@
+{
+  "name": "@neuralblock/gui-mock-chain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NEU GUI Wallet mock chain: an in-memory mock of the NEU chain API (Esplora-shaped, under /api) whose spends are checked with the chain's own witness check",
+  "license": "Apache-2.0",
+  "author": "neuralblockco",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "nb-gui-mock-chain": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "start": "node ./dist/cli.js"
+  },
+  "dependencies": {
+    "@neuralblock/core": "file:../../../core-js",
+    "@neuralblock/gui-core": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "5.6.3",
+    "vitest": "4.1.12"
+  }
+}

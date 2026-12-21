@@ -1,0 +1,25 @@
+{
+  "name": "NeuralBlock",
+  "colors": {
+    "bg": "#1D3208",
+    "surface": "#2C4414",
+    "surfaceStrong": "#4D7132",
+    "border": "#4A5B39",
+    "borderAccent": "#49682C",
+    "accent": "#AFE67F",
+    "accentButton": "#A6E172",
+    "accentSoft": "#9CBE72",
+    "accentDeep": "#83B05B",
+    "logoLime": "#8EE65A",
+    "text": "#FFFFFF",
+    "textMuted": "#8E9983",
+    "onAccent": "#091604",
+    "logoDark": "#0B1A04",
+    "success": "#A6E172",
+    "warning": "#E6C86E",
+    "danger": "#E57A6E"
+  },
+  "radius": { "pill": 999, "card": 28 },
+  "font": { "family": "Inter, system-ui, sans-serif", "heavyWeight": 800 },
+  "style": "Dark forest green pages, lime pill buttons with near-black text, white extra-bold headlines with lime highlight words, lime big numbers in bordered rounded stat cards, muted grey-green body text, status pills with a dot."
+}

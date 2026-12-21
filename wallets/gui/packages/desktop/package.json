@@ -1,0 +1,47 @@
+{
+  "name": "@neuralblock/gui-desktop",
+  "productName": "NeuralBlock Wallet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NeuralBlock Wallet: the NeuralBlock desktop wallet with an embedded ledger node (Electron + React)",
+  "license": "Apache-2.0",
+  "author": "neuralblockco",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "dev:branded": "node scripts/dev-branded.mjs",
+    "e2e": "electron-vite build && node e2e/run.mjs",
+    "regtest:playground": "node scripts/regtest-playground.mjs",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "test": "vitest run",
+    "dist": "node scripts/dist.mjs",
+    "dist:dir": "node scripts/dist.mjs --dir"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "5.1.0",
+    "@neuralblock/core": "file:../../../core-js",
+    "@neuralblock/gui-mock-chain": "0.1.0",
+    "@noble/hashes": "2.4.0",
+    "@types/node": "24.19.2",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "5.2.0",
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0",
+    "electron-vite": "4.0.1",
+    "fzstd": "0.1.1",
+    "playwright-core": "1.49.1",
+    "qrcode-generator": "1.4.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "socks-proxy-agent": "8.0.5",
+    "typescript": "5.6.3",
+    "vite": "7.3.7",
+    "vitest": "4.1.12"
+  }
+}

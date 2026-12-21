@@ -1,0 +1,26 @@
+{
+  "name": "@neuralblock/gui-flows",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NEU GUI Wallet end-to-end flows (ceremony, proposal, m-of-n signing, broadcast) against the mock NEU chain API, and the round trip with nb-wallet's files",
+  "license": "Apache-2.0",
+  "author": "neuralblockco",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@neuralblock/core": "file:../../../core-js",
+    "@neuralblock/gui-core": "0.1.0",
+    "@neuralblock/gui-mock-chain": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "5.6.3",
+    "vitest": "4.1.12"
+  }
+}

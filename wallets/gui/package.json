@@ -1,0 +1,33 @@
+{
+  "name": "neu-gui-wallet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NEU GUI Wallet: the NeuralBlock desktop wallet with an embedded ledger node, post-quantum ML-DSA-65 keys, and m-of-n multisig treasuries compatible with nb-wallet",
+  "license": "Apache-2.0",
+  "author": "neuralblockco",
+  "workspaces": [
+    "packages/core",
+    "packages/mock-chain",
+    "packages/flows",
+    "packages/desktop"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "npm run build -w packages/core && npm run build -w packages/mock-chain && npm run build -w packages/desktop",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "flows": "npm run test -w packages/flows",
+    "desktop:dev": "npm run dev -w packages/desktop",
+    "desktop:dist": "npm run dist -w packages/desktop"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "5.6.3",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "vite": "7.3.7"
+  }
+}

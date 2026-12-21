@@ -1,0 +1,41 @@
+{
+  "name": "@neuralblock/gui-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NEU GUI Wallet core: payments with coin control, payment URIs, signed messages, the node RPC client and the wallet index, the phrase keystore and wallet vault, and the multisig formats, proposals and ceremony, on top of @neuralblock/core",
+  "license": "Apache-2.0",
+  "author": "neuralblockco",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@neuralblock/core": "file:../../../core-js",
+    "@noble/hashes": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "5.6.3",
+    "vitest": "4.1.12"
+  }
+}

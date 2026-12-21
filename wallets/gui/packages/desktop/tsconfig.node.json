@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": false,
+    "sourceMap": false,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM"],
+    "types": ["node", "vitest/globals"],
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@neuralblock/gui-core/node": ["../core/src/node.ts"],
+      "@neuralblock/gui-core": ["../core/src/index.ts"],
+      "@neuralblock/gui-mock-chain": ["../mock-chain/src/index.ts"]
+    }
+  },
+  "include": ["electron.vite.config.ts", "vitest.config.ts", "src/main/**/*.ts", "src/preload/**/*.ts", "src/shared/**/*.ts", "test/**/*.ts", "scripts/**/*.d.mts"],
+  "exclude": ["src/renderer"]
+}
