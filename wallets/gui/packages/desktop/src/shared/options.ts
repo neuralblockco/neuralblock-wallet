@@ -40,10 +40,10 @@ export interface Options {
 
 export const DEFAULT_OPTIONS: Options = {
   version: 1,
-  network: 'testnet',
+  network: 'mainnet',
   dataDir: '',
   nodeMode: 'embedded',
-  external: { url: 'http://127.0.0.1:17352', cookieFile: '' },
+  external: { url: 'http://127.0.0.1:7352', cookieFile: '' },
   ports: { p2p: 0, rpc: 0, work: 0 },
   listenAll: false,
   addNodes: [],

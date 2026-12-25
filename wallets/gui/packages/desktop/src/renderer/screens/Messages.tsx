@@ -19,7 +19,7 @@ export function Messages() {
   const [address, setAddress] = useState('');
   const [message, setMessage] = useState('');
   const [signature, setSignature] = useState('');
-  const [vNet, setVNet] = useState<NetworkName>(state.options?.network ?? 'testnet');
+  const [vNet, setVNet] = useState<NetworkName>(state.options?.network ?? 'mainnet');
   const [vAddress, setVAddress] = useState('');
   const [vMessage, setVMessage] = useState('');
   const [vSig, setVSig] = useState('');

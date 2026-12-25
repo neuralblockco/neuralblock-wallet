@@ -85,7 +85,7 @@ function Shell() {
   const { state, actions } = useApp();
   const t = useTreasury();
   const [dialog, setDialog] = useState<'create' | 'import' | null>(null);
-  const network: NetworkName = state.options?.network ?? 'testnet';
+  const network: NetworkName = state.options?.network ?? 'mainnet';
   const wallets = state.wallets.filter((w) => w.network === network);
   const open = state.wallets.find((w) => w.id === state.walletId);
   const wallet = open && open.network === network ? open : null;

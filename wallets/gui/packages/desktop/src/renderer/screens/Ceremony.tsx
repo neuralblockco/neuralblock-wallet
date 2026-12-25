@@ -67,7 +67,7 @@ export function TreasuryFacts({ p }: { p: TreasuryPreview }) {
 
 function Assemble() {
   const { actions } = useApp();
-  const [network, setNetwork] = useState<NetworkName>('testnet');
+  const [network, setNetwork] = useState<NetworkName>('mainnet');
   const [name, setName] = useState('');
   const [m, setM] = useState(2);
   const [keys, setKeys] = useState<Array<{ text: string; label: string; file?: string }>>([]);
@@ -171,7 +171,7 @@ function Assemble() {
 
 function Join() {
   const { state, actions } = useApp();
-  const [network, setNetwork] = useState<NetworkName>('testnet');
+  const [network, setNetwork] = useState<NetworkName>('mainnet');
   const [text, setText] = useState<string | null>(null);
   const [expected, setExpected] = useState('');
   const [preview, setPreview] = useState<TreasuryPreview | null>(null);

@@ -46,7 +46,7 @@ export interface NodeServiceOptions {
 export class NodeService extends EventEmitter {
   private manager: NodeManager | null = null;
   private externalRpc: RpcCall | null = null;
-  private view: NodeView = { mode: 'embedded', network: 'testnet', state: 'stopped', restarts: 0, memoryGb: LEDGER_MEMORY_GB };
+  private view: NodeView = { mode: 'embedded', network: 'mainnet', state: 'stopped', restarts: 0, memoryGb: LEDGER_MEMORY_GB };
   private timer: NodeJS.Timeout | null = null;
   private abort: AbortController | null = null;
 
