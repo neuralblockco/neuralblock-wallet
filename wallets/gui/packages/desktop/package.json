@@ -2,6 +2,7 @@
   "name": "@neuralblock/gui-desktop",
   "productName": "NeuralBlock Wallet",
   "version": "0.1.0",
+  "homepage": "https://neuralblockco.fun",
   "private": true,
   "description": "NeuralBlock Wallet: the NeuralBlock desktop wallet with an embedded ledger node (Electron + React)",
   "license": "Apache-2.0",
