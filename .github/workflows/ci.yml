@@ -72,7 +72,7 @@ jobs:
                    tar -xzf nodebin/neuralblock-*-macos-arm64.tar.gz -C $d/mac-arm64 ./nb-node
                    tar -xzf nodebin/neuralblock-*-macos-x86_64.tar.gz -C $d/mac-x64 ./nb-node
                    echo "NB_NODE_BIN=$PWD/$d/mac-arm64/nb-node" >> "$GITHUB_ENV" ;;
-            win)   mkdir -p $d/win-x64 && unzip -o -j nodebin/neuralblock-*-windows-x86_64.zip nb-node.exe -d $d/win-x64
+            win)   mkdir -p $d/win-x64 && 7z e -y nodebin/neuralblock-*-windows-x86_64.zip nb-node.exe -o$d/win-x64 >/dev/null
                    echo "NB_NODE_BIN=$PWD/$d/win-x64/nb-node.exe" >> "$GITHUB_ENV" ;;
             linux) mkdir -p $d/linux-x64 && tar -xzf nodebin/neuralblock-*-linux-x86_64.tar.gz -C $d/linux-x64 ./nb-node
                    echo "NB_NODE_BIN=$PWD/$d/linux-x64/nb-node" >> "$GITHUB_ENV" ;;

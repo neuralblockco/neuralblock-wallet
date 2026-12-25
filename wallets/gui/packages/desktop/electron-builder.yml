@@ -8,6 +8,7 @@
 #
 # Code signing is OFF by default (NB_GUI_SIGN=1 turns it on, see scripts/signing.mjs).
 
+homepage: https://neuralblockco.fun
 appId: org.neuralblock.wallet
 productName: NeuralBlock Wallet
 copyright: "Copyright © 2026 neuralblockco"
