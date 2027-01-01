@@ -133,12 +133,20 @@ export class NodeManager extends EventEmitter {
   private async launch(): Promise<void> {
     await fs.mkdir(this.cfg.dataDir, { recursive: true });
     await fs.mkdir(this.cfg.lanesDir, { recursive: true });
+    // The ledger node keeps its weights in a process-private disk scratch file under the data folder.
+    // nb-node requires NB_LEDGER_CACHE_DIR and never falls back to RAM, on every platform.
+    const cacheDir = join(this.cfg.dataDir, 'ledger-cache');
+    await fs.mkdir(cacheDir, { recursive: true });
     // A cookie of an earlier run must not be taken for this one.
     await fs.rm(join(this.cfg.dataDir, '.cookie'), { force: true });
     const spawn = this.o.spawn ?? nodeSpawn;
     const args = [...(this.cfg.prefixArgs ?? []), ...nodeArgs(this.cfg)];
     this.set({ state: 'starting' });
-    const child = spawn(this.cfg.command, args, { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    const child = spawn(this.cfg.command, args, {
+      stdio: ['ignore', 'pipe', 'pipe'],
+      windowsHide: true,
+      env: { ...process.env, NB_LEDGER_CACHE_DIR: cacheDir },
+    });
     this.child = child;
     this.startedAt = Date.now();
     this.set({ pid: child.pid });
